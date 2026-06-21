@@ -1,0 +1,3 @@
+apply plugin: "com.facebook.react"
+
+applyNativeModulesAppBuildGradle(project)

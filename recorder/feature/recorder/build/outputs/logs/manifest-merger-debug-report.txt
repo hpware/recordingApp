@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/howard/ai/recordingApp/recorder/feature/recorder/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10384317986657862574.xml:2:13-83
+INJECTED from /Users/howard/ai/recordingApp/recorder/feature/recorder/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10384317986657862574.xml:2:13-83
+	package
+		INJECTED from /Users/howard/ai/recordingApp/recorder/feature/recorder/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10384317986657862574.xml
+	xmlns:android
+		ADDED from /Users/howard/ai/recordingApp/recorder/feature/recorder/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10384317986657862574.xml:2:23-81
+uses-sdk
+INJECTED from /Users/howard/ai/recordingApp/recorder/feature/recorder/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10384317986657862574.xml reason: use-sdk injection requested
+INJECTED from /Users/howard/ai/recordingApp/recorder/feature/recorder/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10384317986657862574.xml
+INJECTED from /Users/howard/ai/recordingApp/recorder/feature/recorder/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10384317986657862574.xml
+	android:targetSdkVersion
+		INJECTED from /Users/howard/ai/recordingApp/recorder/feature/recorder/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10384317986657862574.xml
+	android:minSdkVersion
+		INJECTED from /Users/howard/ai/recordingApp/recorder/feature/recorder/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest10384317986657862574.xml

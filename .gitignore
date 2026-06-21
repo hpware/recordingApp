@@ -1,0 +1,37 @@
+# Events platform (private repo)
+.events/
+
+# Android
+*.apk
+*.ap_
+*.dex
+*.class
+*.log
+recorder/build/
+recorder/app/build/
+recorder/.gradle/
+recorder/local.properties
+recorder/*/build/
+controller/android/build/
+controller/android/app/build/
+controller/android/.gradle/
+controller/android/local.properties
+controller/android/app/debug.keystore
+controller/node_modules/
+
+# Server
+server/node_modules/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Node
+node_modules/
+.pnp
+.pnp.js
+
+# Bun
+bun.lock

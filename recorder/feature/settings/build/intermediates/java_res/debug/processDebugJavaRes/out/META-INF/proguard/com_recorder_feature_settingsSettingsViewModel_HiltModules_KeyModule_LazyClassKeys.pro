@@ -1,0 +1,2 @@
+-keep,allowobfuscation,allowshrinking class com.recorder.feature.settings.SettingsViewModel
+-keep,allowobfuscation,allowshrinking class com.recorder.feature.settings.SettingsViewModel

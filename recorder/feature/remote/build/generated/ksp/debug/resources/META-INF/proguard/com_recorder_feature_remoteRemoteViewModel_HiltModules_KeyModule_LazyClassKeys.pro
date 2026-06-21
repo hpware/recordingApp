@@ -1,0 +1,2 @@
+-keep,allowobfuscation,allowshrinking class com.recorder.feature.remote.RemoteViewModel
+-keep,allowobfuscation,allowshrinking class com.recorder.feature.remote.RemoteViewModel
