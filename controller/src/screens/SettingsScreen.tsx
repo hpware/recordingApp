@@ -5,13 +5,28 @@ import { useAppStore } from '../store/useAppStore';
 import { colors, spacing, fontSize, borderRadius } from '../theme';
 
 export default function SettingsScreen() {
-  const { wsServerUrl, wsRoomId, setWsConfig } = useAppStore();
+  const {
+    wsServerUrl,
+    wsRoomId,
+    eventsBaseUrl,
+    eventsAuth,
+    setWsConfig,
+    setEventsBaseUrl,
+    setEventsAuth,
+  } = useAppStore();
   const [localUrl, setLocalUrl] = useState(wsServerUrl);
   const [localRoom, setLocalRoom] = useState(wsRoomId);
+  const [eventsUrl, setEventsUrl] = useState(eventsBaseUrl);
 
   const handleSave = () => {
     setWsConfig({ serverUrl: localUrl.trim(), roomId: localRoom.trim() });
+    setEventsBaseUrl(eventsUrl.trim());
     Alert.alert('Saved', 'Settings have been updated.');
+  };
+
+  const handleClearAuth = () => {
+    setEventsAuth({ isAuthenticated: false, user: null, token: null });
+    Alert.alert('Cleared', 'Events platform auth has been cleared.');
   };
 
   return (
@@ -51,6 +66,39 @@ export default function SettingsScreen() {
         <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
           <Text style={styles.saveButtonText}>Save Defaults</Text>
         </TouchableOpacity>
+      </View>
+
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Events Platform</Text>
+
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Events Platform URL</Text>
+          <TextInput
+            style={styles.input}
+            value={eventsUrl}
+            onChangeText={setEventsUrl}
+            placeholder="https://events.lovemusic.asia"
+            placeholderTextColor={colors.textMuted}
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="url"
+          />
+        </View>
+
+        <View style={styles.aboutRow}>
+          <Text style={styles.aboutLabel}>Auth Status</Text>
+          <Text style={styles.aboutValue}>
+            {eventsAuth.isAuthenticated
+              ? `Logged in as ${eventsAuth.user?.name}`
+              : 'Not logged in'}
+          </Text>
+        </View>
+
+        {eventsAuth.isAuthenticated && (
+          <TouchableOpacity style={styles.clearAuthButton} onPress={handleClearAuth}>
+            <Text style={styles.clearAuthButtonText}>Clear Auth</Text>
+          </TouchableOpacity>
+        )}
       </View>
 
       <View style={styles.section}>
@@ -141,6 +189,18 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
   },
   saveButtonText: {
+    color: colors.text,
+    fontSize: fontSize.md,
+    fontWeight: '700',
+  },
+  clearAuthButton: {
+    backgroundColor: colors.error,
+    borderRadius: borderRadius.md,
+    paddingVertical: spacing.md,
+    alignItems: 'center',
+    marginTop: spacing.sm,
+  },
+  clearAuthButtonText: {
     color: colors.text,
     fontSize: fontSize.md,
     fontWeight: '700',

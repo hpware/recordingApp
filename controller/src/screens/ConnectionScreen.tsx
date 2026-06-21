@@ -16,9 +16,11 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useAppStore } from '../store/useAppStore';
 import { connectionManager } from '../services/ConnectionManager';
 import { bleService } from '../services/BleService';
+import { oauthService } from '../services/OAuthService';
 import { validateRoomCode, validateServerUrl } from '../services/CommandProtocol';
 import StatusIndicator from '../components/StatusIndicator';
 import QrScanScreen from './QrScanScreen';
+import OAuthLoginScreen from './OAuthLoginScreen';
 import { colors, spacing, fontSize, borderRadius } from '../theme';
 import type { ConnectionMode, BleDevice } from '../types';
 
@@ -38,9 +40,12 @@ export default function ConnectionScreen() {
     wsServerUrl,
     wsRoomId,
     wsRoomSecret,
+    eventsAuth,
+    eventsBaseUrl,
     setConnectionMode,
     setConnectionState,
     setWsConfig,
+    setEventsAuth,
     addLogEntry,
   } = useAppStore();
 
@@ -51,6 +56,17 @@ export default function ConnectionScreen() {
   const [localSecret, setLocalSecret] = useState(wsRoomSecret);
   const [isConnecting, setIsConnecting] = useState(false);
   const [showQrScanner, setShowQrScanner] = useState(false);
+  const [showOAuthLogin, setShowOAuthLogin] = useState(false);
+
+  const handleOAuthAuthenticated = useCallback(() => {
+    setShowOAuthLogin(false);
+    Alert.alert('Success', 'Logged in to events platform');
+  }, []);
+
+  const handleEventsLogout = useCallback(async () => {
+    await oauthService.logout();
+    setEventsAuth({ isAuthenticated: false, user: null, token: null });
+  }, [setEventsAuth]);
 
   const handleBleScan = useCallback(async () => {
     setIsScanning(true);
@@ -129,6 +145,43 @@ export default function ConnectionScreen() {
       <Text style={styles.subtitle}>Connect to your recorder device</Text>
 
       <StatusIndicator connectionState={connectionState} mode={null} />
+
+      <View style={styles.eventsSection}>
+        <Text style={styles.eventsSectionTitle}>Events Platform</Text>
+        {eventsAuth.isAuthenticated ? (
+          <View style={styles.eventsAuthInfo}>
+            <View style={styles.eventsUserInfo}>
+              <Text style={styles.eventsUserName}>{eventsAuth.user?.name}</Text>
+              <Text style={styles.eventsUserEmail}>{eventsAuth.user?.email}</Text>
+            </View>
+            <TouchableOpacity
+              style={styles.eventsLogoutBtn}
+              onPress={handleEventsLogout}
+            >
+              <Text style={styles.eventsLogoutBtnText}>Logout</Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <TouchableOpacity
+            style={styles.eventsLoginBtn}
+            onPress={() => setShowOAuthLogin(true)}
+          >
+            <Text style={styles.eventsLoginBtnText}>Login with Events Platform</Text>
+          </TouchableOpacity>
+        )}
+      </View>
+
+      <Modal
+        visible={showOAuthLogin}
+        animationType="slide"
+        presentationStyle="fullScreen"
+        onRequestClose={() => setShowOAuthLogin(false)}
+      >
+        <OAuthLoginScreen
+          onAuthenticated={handleOAuthAuthenticated}
+          onClose={() => setShowOAuthLogin(false)}
+        />
+      </Modal>
 
       <TouchableOpacity
         style={styles.qrButton}
@@ -456,5 +509,57 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontSize: fontSize.lg,
     fontWeight: '700',
+  },
+  eventsSection: {
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.lg,
+    padding: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  eventsSectionTitle: {
+    color: colors.text,
+    fontSize: fontSize.md,
+    fontWeight: '700',
+    marginBottom: spacing.sm,
+  },
+  eventsAuthInfo: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  eventsUserInfo: {
+    flex: 1,
+  },
+  eventsUserName: {
+    color: colors.text,
+    fontSize: fontSize.md,
+    fontWeight: '600',
+  },
+  eventsUserEmail: {
+    color: colors.textSecondary,
+    fontSize: fontSize.sm,
+  },
+  eventsLoginBtn: {
+    backgroundColor: colors.info,
+    borderRadius: borderRadius.md,
+    paddingVertical: spacing.md,
+    alignItems: 'center',
+  },
+  eventsLoginBtnText: {
+    color: colors.text,
+    fontSize: fontSize.md,
+    fontWeight: '700',
+  },
+  eventsLogoutBtn: {
+    backgroundColor: colors.error,
+    borderRadius: borderRadius.md,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+  },
+  eventsLogoutBtnText: {
+    color: colors.text,
+    fontSize: fontSize.sm,
+    fontWeight: '600',
   },
 });

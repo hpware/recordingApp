@@ -79,3 +79,40 @@ export interface ConnectedDevice {
   connectionState: ConnectionState;
   lastSeen: number;
 }
+
+export interface EventsUser {
+  id: string;
+  name: string;
+  email: string;
+  image?: string;
+}
+
+export interface EventListItem {
+  type?: 'item';
+  name: string;
+  desName: string;
+}
+
+export interface EventSection {
+  type: 'section';
+  title: string;
+}
+
+export type EventEntry = EventListItem | EventSection;
+
+export interface EventUserList {
+  id: string;
+  eventId: string;
+  title: string;
+  lock: boolean;
+  isPublic: boolean;
+  data: EventEntry[];
+  expiredAt: string;
+  createdAt: string;
+}
+
+export interface EventsAuthState {
+  isAuthenticated: boolean;
+  user: EventsUser | null;
+  token: string | null;
+}
