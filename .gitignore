@@ -35,3 +35,4 @@ node_modules/
 
 # Bun
 bun.lock
+*.hprof
