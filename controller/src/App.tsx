@@ -6,7 +6,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import ConnectionScreen from './screens/ConnectionScreen';
 import ControlScreen from './screens/ControlScreen';
 import SettingsScreen from './screens/SettingsScreen';
+import PresenterScreen from './screens/PresenterScreen';
 import { colors, fontSize } from './theme';
+import { useAppStore } from './store/useAppStore';
 
 const Tab = createBottomTabNavigator();
 
@@ -73,6 +75,16 @@ export default function App() {
               tabBarLabel: 'Settings',
               tabBarIcon: ({ color }) => (
                 <TabIcon label="&#9881;" color={color} />
+              ),
+            }}
+          />
+          <Tab.Screen
+            name="Presenter"
+            component={PresenterScreen}
+            options={{
+              tabBarLabel: 'Presenter',
+              tabBarIcon: ({ color }) => (
+                <TabIcon label="&#127911;" color={color} />
               ),
             }}
           />

@@ -8,6 +8,9 @@ import type {
   LensType,
   QrData,
   ConnectedDevice,
+  EventsUser,
+  EventsAuthState,
+  EventUserList,
 } from '../types';
 
 interface AppState {
@@ -24,6 +27,12 @@ interface AppState {
   connectedDevices: Map<string, ConnectedDevice>;
   activeDeviceId: string | null;
 
+  eventsAuth: EventsAuthState;
+  events: EventUserList[];
+  selectedEventId: string | null;
+  presenterMode: boolean;
+  eventsBaseUrl: string;
+
   setConnectionMode: (mode: ConnectionMode) => void;
   setConnectionState: (state: ConnectionState) => void;
   updateRecorderState: (partial: Partial<RecorderState>) => void;
@@ -37,6 +46,12 @@ interface AppState {
   setActiveDevice: (id: string) => void;
   updateDeviceState: (id: string, state: ConnectionState) => void;
   reset: () => void;
+
+  setEventsAuth: (auth: EventsAuthState) => void;
+  setEvents: (events: EventUserList[]) => void;
+  setSelectedEvent: (id: string | null) => void;
+  setPresenterMode: (enabled: boolean) => void;
+  setEventsBaseUrl: (url: string) => void;
 }
 
 const defaultRecorderState: RecorderState = {
@@ -69,6 +84,12 @@ export const useAppStore = create<AppState>((set) => ({
 
   connectedDevices: new Map(),
   activeDeviceId: null,
+
+  eventsAuth: { isAuthenticated: false, user: null, token: null },
+  events: [],
+  selectedEventId: null,
+  presenterMode: false,
+  eventsBaseUrl: 'https://events.lovemusic.asia',
 
   setConnectionMode: (mode) => set({ connectionMode: mode }),
 
@@ -130,6 +151,16 @@ export const useAppStore = create<AppState>((set) => ({
       }
       return { connectedDevices: newMap };
     }),
+
+  setEventsAuth: (auth) => set({ eventsAuth: auth }),
+
+  setEvents: (events) => set({ events }),
+
+  setSelectedEvent: (id) => set({ selectedEventId: id }),
+
+  setPresenterMode: (enabled) => set({ presenterMode: enabled }),
+
+  setEventsBaseUrl: (url) => set({ eventsBaseUrl: url }),
 
   reset: () =>
     set({
